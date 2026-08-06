@@ -1,0 +1,4 @@
+interface:
+  display_name: "Figma 转 HTML 高保真 Demo"
+  short_description: "将正式 Figma 设计高保真还原为离线静态 HTML Demo"
+  default_prompt: "使用 $figma-to-html-demo 将指定 Figma Frame 高保真还原为离线静态 HTML Demo，并完成截图对照与关键尺寸量测。"

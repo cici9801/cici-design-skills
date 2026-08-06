@@ -1,0 +1,157 @@
+<div align="center">
+
+# 🎨 Cici Design Skills
+
+#### 面向产品设计工作的 Agent Skills：从 PRD 到设计 Brief，从正式 Figma 到高保真静态 Demo
+
+![Skills](https://img.shields.io/badge/Skills-2-2563EB?style=for-the-badge)
+![Agent Skills](https://img.shields.io/badge/Agent_Skills-Compatible-7C3AED?style=for-the-badge)
+![Codex](https://img.shields.io/badge/Codex-Ready-059669?style=for-the-badge&logo=openai&logoColor=white)
+[![License](https://img.shields.io/badge/License-MIT-3B82F6?style=for-the-badge)](./LICENSE)
+
+</div>
+
+这里收录我在产品设计工作中持续使用的 Agent Skills。每个 Skill 都聚焦一个明确流程，包含触发边界、执行步骤、待确认机制和交付标准，方便在不同项目中重复使用。
+
+---
+
+## 📋 Skills 目录
+
+| Skill | 一句话介绍 | 适用场景 |
+| --- | --- | --- |
+| 🧾 [`design-brief-converter`](#-design-brief-converter) | 将 PRD、需求链接或原始需求整理成结构化设计 Brief | 需求理解、范围拆解、页面与组件清单、设计排期 |
+| 🎯 [`figma-to-html-demo`](#-figma-to-html-demo) | 将正式 Figma 节点高保真还原为现有项目中的离线静态 Demo | 多页面视觉还原、素材本地化、截图量测与回归验收 |
+
+---
+
+## 📦 安装方式
+
+### 方式一：让 Agent 自动安装
+
+在 Codex 等支持 Agent Skills 的工具中，直接发送以下提示词。
+
+安装 `design-brief-converter`：
+
+```text
+请使用 $skill-installer 安装这个 Skill：
+https://github.com/cici9801/cici-design-skills/tree/master/design-brief-converter
+```
+
+安装 `figma-to-html-demo`：
+
+```text
+请使用 $skill-installer 安装这个 Skill：
+https://github.com/cici9801/cici-design-skills/tree/master/figma-to-html-demo
+```
+
+### 方式二：手动安装到 Codex
+
+```bash
+git clone https://github.com/cici9801/cici-design-skills.git
+mkdir -p ~/.agents/skills
+cp -R cici-design-skills/design-brief-converter ~/.agents/skills/
+cp -R cici-design-skills/figma-to-html-demo ~/.agents/skills/
+```
+
+Codex 没有立即识别更新时，重启 Codex 后再检查 Skills 列表。
+
+---
+
+## ✨ Skills
+
+### 🧾 design-brief-converter
+
+把产品经理提供的 PRD、飞书 / 语雀 / 石墨链接、PDF、DOCX 或原始文字需求，整理成设计师可以继续确认和执行的 `DESIGN_BRIEF.md`。
+
+**它会完成：**
+
+- 提取需求背景、目标用户、范围和功能清单；
+- 区分新增页面、改动页面和关键组件；
+- 识别设计难点并给出排期估算；
+- 将缺失信息区分为必须确认和建议补充；
+- 根据端类型与功能，从踩坑知识库匹配设计注意事项；
+- 不把未确认信息自行补成产品结论。
+
+**可以这样触发：**
+
+```text
+帮我整理一下这个需求
+把这个 PRD 转成设计 Brief
+帮我拆解这个需求，列出页面和组件
+根据这份需求文档生成 DESIGN_BRIEF.md
+```
+
+**主要产物：** `DESIGN_BRIEF.md`
+
+→ [查看 SKILL.md](./design-brief-converter/SKILL.md) · [查看设计踩坑知识库](./design-brief-converter/references/design-pitfalls.md)
+
+---
+
+### 🎯 figma-to-html-demo
+
+在不重建项目、不破坏原有功能的前提下，把一个或多个正式、节点级 Figma Frame 高保真还原为离线 HTML / CSS / JavaScript Demo。
+
+**它会完成：**
+
+- 先读取现有项目入口、组件、Token、规范和功能；
+- 逐个读取目标 Figma 节点，不只凭截图猜测；
+- 对比 Frame 与 Frame、Figma 与当前 Demo、Figma 与项目规范；
+- 在修改前集中输出“待确认问题清单”；
+- 本地化 Figma 图片、图标和允许使用的字体素材；
+- 在目标视口进行截图对照、关键尺寸量测和原功能回归；
+- 分开报告构建、控制台、交互和视觉验证结果。
+
+**可以这样触发：**
+
+```text
+基于现有 Demo，把这个带 node-id 的正式 Figma 页面高保真还原成离线静态 HTML
+继续当前项目，对比这两个 Figma Frame，先列待确认问题再修改
+严格按正式 Figma 设计稿优化现有页面，并完成截图对照和尺寸量测
+```
+
+**不适用于：** 没有正式设计稿的低保真、探索稿或单纯功能演示。文件级 Figma 链接缺少具体节点时，应先补充 Frame 节点。
+
+→ [查看 SKILL.md](./figma-to-html-demo/SKILL.md) · [查看 Codex 展示配置](./figma-to-html-demo/agents/openai.yaml)
+
+---
+
+## 🗂️ 仓库结构
+
+```text
+cici-design-skills/
+├── LICENSE
+├── README.md
+├── design-brief-converter/
+│   ├── SKILL.md
+│   └── references/
+│       └── design-pitfalls.md
+└── figma-to-html-demo/
+    ├── SKILL.md
+    └── agents/
+        └── openai.yaml
+```
+
+每个 Skill 的 `SKILL.md` 是执行入口；`references/` 存放按需读取的知识资料；`agents/openai.yaml` 用于配置支持界面的展示名称、简介和默认提示词。
+
+---
+
+## 🔧 维护原则
+
+- 每个 Skill 只解决一个清晰、可复用的工作流。
+- 项目业务规则和当前用户要求始终高于 Skill 的通用建议。
+- 新版本先在真实任务中验证，再同步到本仓库。
+- 不提交账号、Token、Cookie、私钥、本机绝对路径或未脱敏业务数据。
+
+---
+
+## 📄 License
+
+本仓库采用 [MIT License](./LICENSE)，可自由使用、修改和再分发。
+
+---
+
+<div align="center">
+
+[MIT License](./LICENSE) · Made by [@cici9801](https://github.com/cici9801)
+
+</div>
