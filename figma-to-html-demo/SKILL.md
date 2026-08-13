@@ -1,6 +1,6 @@
 ---
 name: figma-to-html-demo
-description: Use when continuing an existing project from formal, node-specific Figma UI designs into a high-fidelity offline HTML, CSS, and JavaScript demo for design review or developer handoff, including Figma notes, annotations, prototypes, interaction states, and project interaction rules; do not use for low-fidelity, exploratory, or function-only demos without a formal design.
+description: Use when continuing an existing project from formal, node-specific Figma UI designs into a high-fidelity offline HTML, CSS, and JavaScript demo for design review or developer handoff, especially when Figma notes, annotations, prototypes, interaction states, or project interaction rules must be implemented; do not use for low-fidelity, exploratory, or function-only demos without a formal design.
 ---
 
 # Figma to HTML Demo

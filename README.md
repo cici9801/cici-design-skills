@@ -2,7 +2,7 @@
 
 # 🎨 Cici Design Skills
 
-#### 面向产品设计工作的 Agent Skills：从 PRD 到设计 Brief，从正式 Figma 到高保真静态 Demo
+#### 面向产品设计工作的 Agent Skills：从 PRD 到设计 Brief，从正式 Figma 到高保真交互 Demo
 
 ![Skills](https://img.shields.io/badge/Skills-2-2563EB?style=for-the-badge)
 ![Agent Skills](https://img.shields.io/badge/Agent_Skills-Compatible-7C3AED?style=for-the-badge)
@@ -20,7 +20,7 @@
 | Skill | 一句话介绍 | 适用场景 |
 | --- | --- | --- |
 | 🧾 [`design-brief-converter`](#-design-brief-converter) | 将 PRD、需求链接或原始需求整理成结构化设计 Brief | 需求理解、范围拆解、页面与组件清单、设计排期 |
-| 🎯 [`figma-to-html-demo`](#-figma-to-html-demo) | 将正式 Figma 的视觉与已确认交互还原为离线 Demo | 高保真页面、Figma 备注与原型、项目交互规范、设计评审与开发参考 |
+| 🎯 [`figma-to-html-demo`](#-figma-to-html-demo) | 将正式 Figma 的视觉与已确认交互还原为离线 Demo | 高保真页面、可读取的 Figma 备注与原型、项目交互规范、设计评审与开发参考 |
 
 ---
 
@@ -89,7 +89,7 @@ Codex 没有立即识别更新时，重启 Codex 后再检查 Skills 列表。
 
 ### 🎯 figma-to-html-demo
 
-在不重建项目、不破坏原有功能的前提下，把一个或多个正式、节点级 Figma Frame 的视觉、可读备注和已确认交互高保真还原为离线 HTML / CSS / JavaScript Demo，用于设计评审和开发参考。
+在不重建项目、不破坏原有功能的前提下，将一个或多个正式、节点级 Figma Frame 的视觉与已确认交互高保真还原为离线 HTML / CSS / JavaScript Demo。Skill 会读取连接器实际返回的画布备注、Design Annotation、variant 和原型信息；Figma 评论区无法读取时，会明确说明并索要补充材料。产物用于设计评审和开发参考。
 
 **它会完成：**
 
