@@ -123,6 +123,25 @@ Codex 没有立即识别更新时，重启 Codex 后再检查 Skills 列表。
 
 ---
 
+## 🔎 搜索与发现
+
+这是一个多 Skill 合集仓库，GitHub 会在仓库搜索结果中显示 `cici-design-skills`，每个 Skill 仍以仓库内独立目录提供。
+
+- [搜索 `design-brief-converter`](https://github.com/search?q=design-brief-converter&type=repositories)
+- [搜索 `figma-to-html-demo`](https://github.com/search?q=figma-to-html-demo&type=repositories)
+
+新增或重命名 Skill 时，必须同步：
+
+1. 更新本 README 的 Skills 目录、能力介绍、安装链接和触发示例；
+2. 在仓库 Topics 添加与 Skill 目录同名的 kebab-case Topic；
+3. 确保 Skill 名出现在其 `SKILL.md` 的 `name` 和 `description` 中；
+4. 发布后用完整 Skill 名执行 GitHub Repositories 搜索，确认本仓库已出现；
+5. 代码搜索尚未建立索引时，记录为 GitHub 索引延迟，不删除已正确发布的 Skill。
+
+GitHub 每个仓库最多支持 20 个 Topics。接近上限时优先保留 Skill 同名 Topic 和必要的通用分类；如果 Skill 数量超过可用 Topic 名额且仍要求每个 Skill 都能在“仓库搜索”中独立命中，则需要拆分仓库；单个合集仓库无法无限扩展同名 Topics。
+
+---
+
 ## 🗂️ 仓库结构
 
 ```text
@@ -150,6 +169,7 @@ cici-design-skills/
 - 每个 Skill 只解决一个清晰、可复用的工作流。
 - 项目业务规则和当前用户要求始终高于 Skill 的通用建议。
 - 新版本先在真实任务中验证，再同步到本仓库。
+- 新增、重命名或删除 Skill 时，执行“搜索与发现”同步清单。
 - 不提交账号、Token、Cookie、私钥、本机绝对路径或未脱敏业务数据。
 
 ---
