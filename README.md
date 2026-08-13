@@ -2,7 +2,7 @@
 
 # 🎨 Cici Design Skills
 
-#### 面向产品设计工作的 Agent Skills：从 PRD 到设计 Brief，从正式 Figma 到高保真静态 Demo
+#### 面向产品设计工作的 Agent Skills：从 PRD 到设计 Brief，从正式 Figma 到高保真交互 Demo
 
 ![Skills](https://img.shields.io/badge/Skills-2-2563EB?style=for-the-badge)
 ![Agent Skills](https://img.shields.io/badge/Agent_Skills-Compatible-7C3AED?style=for-the-badge)
@@ -20,7 +20,7 @@
 | Skill | 一句话介绍 | 适用场景 |
 | --- | --- | --- |
 | 🧾 [`design-brief-converter`](#-design-brief-converter) | 将 PRD、需求链接或原始需求整理成结构化设计 Brief | 需求理解、范围拆解、页面与组件清单、设计排期 |
-| 🎯 [`figma-to-html-demo`](#-figma-to-html-demo) | 将正式 Figma 节点高保真还原为现有项目中的离线静态 Demo | 多页面视觉还原、素材本地化、截图量测与回归验收 |
+| 🎯 [`figma-to-html-demo`](#-figma-to-html-demo) | 将正式 Figma 的视觉与已确认交互还原为离线 Demo | 高保真页面、可读取的 Figma 备注与原型、项目交互规范、设计评审与开发参考 |
 
 ---
 
@@ -89,19 +89,23 @@ Codex 没有立即识别更新时，重启 Codex 后再检查 Skills 列表。
 
 ### 🎯 figma-to-html-demo
 
-在不重建项目、不破坏原有功能的前提下，把一个或多个正式、节点级 Figma Frame 高保真还原为离线 HTML / CSS / JavaScript Demo。
+在不重建项目、不破坏原有功能的前提下，将一个或多个正式、节点级 Figma Frame 的视觉与已确认交互高保真还原为离线 HTML / CSS / JavaScript Demo。Skill 会读取连接器实际返回的画布备注、Design Annotation、variant 和原型信息；Figma 评论区无法读取时，会明确说明并索要补充材料。产物用于设计评审和开发参考。
 
 **它会完成：**
 
 - 先读取现有项目入口、组件、Token、规范和功能；
 - 逐个读取目标 Figma 节点，不只凭截图猜测；
+- 读取可访问的画布备注、Design Annotation、variant 和原型信息，并说明评论区能力边界；
 - 对比 Frame 与 Frame、Figma 与当前 Demo、Figma 与项目规范；
-- 为全部目标视觉单元建立覆盖清单，不只修改主要模块或用户点名区域；
+- 建立视觉与交互双覆盖清单，不只修改主要模块或用户点名区域；
 - 在修改前集中输出“待确认问题清单”；
 - 检查最终计算样式，清除或隔离目标范围内残留的低保真视觉；
+- 将多解、破坏性或会改变业务结果的交互先集中建议并确认；
+- 通过本地模拟让 Loading、Empty、Error、重试等评审状态真正可操作；
+- 已验收且未受影响的内容可按证据和实现基线增量复用，不机械重跑；
 - 本地化 Figma 图片、图标和允许使用的字体素材；
-- 在目标视口进行逐项截图对照、计算值量测和原功能回归；
-- 分开报告构建、控制台、交互和视觉验证结果。
+- 在目标视口进行截图、计算值量测、行为证据和原功能回归；
+- 交付设计师可直接照做的评审演示路径。
 
 **可以这样触发：**
 
@@ -109,6 +113,8 @@ Codex 没有立即识别更新时，重启 Codex 后再检查 Skills 列表。
 基于现有 Demo，把这个带 node-id 的正式 Figma 页面高保真还原成离线静态 HTML
 继续当前项目，对比这两个 Figma Frame，先列待确认问题再修改
 严格按正式 Figma 设计稿优化现有页面，并完成截图对照和尺寸量测
+结合 Figma 里的交互备注和项目交互规范，把核心评审流程做成可操作的离线 Demo
+画板 2 只是在已验收的画板 1 上增加模块，请只复查新增和受影响内容
 ```
 
 **不适用于：** 没有正式设计稿的低保真、探索稿或单纯功能演示。文件级 Figma 链接缺少具体节点时，应先补充 Frame 节点。
@@ -129,8 +135,10 @@ cici-design-skills/
 │       └── design-pitfalls.md
 └── figma-to-html-demo/
     ├── SKILL.md
-    └── agents/
-        └── openai.yaml
+    ├── agents/
+    │   └── openai.yaml
+    └── references/
+        └── interaction-fidelity.md
 ```
 
 每个 Skill 的 `SKILL.md` 是执行入口；`references/` 存放按需读取的知识资料；`agents/openai.yaml` 用于配置支持界面的展示名称、简介和默认提示词。
