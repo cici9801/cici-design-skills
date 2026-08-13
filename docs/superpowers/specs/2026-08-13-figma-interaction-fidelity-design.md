@@ -1,6 +1,6 @@
 # Figma 高保真交互 HTML Demo Skill 升级设计
 
-**日期：** 2026-08-13  
+**日期：** 2026-08-13
 **目标 Skill：** `figma-to-html-demo`
 
 ## 一、背景与目标
