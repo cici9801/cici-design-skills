@@ -127,8 +127,8 @@ Codex 没有立即识别更新时，重启 Codex 后再检查 Skills 列表。
 
 这是一个多 Skill 合集仓库，GitHub 会在仓库搜索结果中显示 `cici-design-skills`，每个 Skill 仍以仓库内独立目录提供。
 
-- [搜索 `design-brief-converter`](https://github.com/search?q=design-brief-converter&type=repositories)
-- [搜索 `figma-to-html-demo`](https://github.com/search?q=figma-to-html-demo&type=repositories)
+- [搜索 `design-brief-converter`](https://github.com/search?q=topic%3Adesign-brief-converter&type=repositories)
+- [搜索 `figma-to-html-demo`](https://github.com/search?q=topic%3Afigma-to-html-demo&type=repositories)
 
 新增或重命名 Skill 时，必须同步：
 
