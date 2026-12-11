@@ -57,6 +57,22 @@ Codex 没有立即识别更新时，重启 Codex 后再检查 Skills 列表。
 
 ---
 
+## 🤝 按需联用 Grill Me / Grilling
+
+[Grill Me / Grilling](https://github.com/mattpocock/skills) 是需求评审与设计决策助手，通过分轮提问检验假设、识别冲突和遗漏，辅助确认取舍。
+
+- `design-brief-converter`：先拆解成 Brief 初稿，核查目标用户、范围、主流程、功能、状态、边界、设计难点、页面组件、排期和缺失信息；存在影响需求或设计推进的疑问、矛盾时，按需调用 `grilling`，确认后回写再形成确认版。
+- `figma-to-html-demo`：实施前发现页面范围、设计稿与交互规则冲突或关键歧义时，按需调用 `grilling`，确认后再实现受影响部分。
+- 信息明确、常规修正与细小方案比较不触发；用户行为推演不能替代真实研究证据。
+
+这是可选协作能力，不是每次任务的硬依赖。缺失时 Agent 应先说明用途并征得用户明确同意，不能自动安装。用户确认后可安装入口和依赖：
+
+```bash
+npx skills@latest add mattpocock/skills --skill grill-me --skill grilling -a codex -g -y
+```
+
+---
+
 ## ✨ Skills
 
 ### 🧾 design-brief-converter
