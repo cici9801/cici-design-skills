@@ -1,0 +1,3 @@
+interface:
+  display_name: "知识可视化"
+  short_description: "用可旋转的三维模型与交互示意图，逐步讲清抽象概念和运行机制"

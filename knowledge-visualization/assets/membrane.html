@@ -1,0 +1,89 @@
+<!doctype html><html lang="zh"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>细胞膜 · 三维观察室</title>
+<style>
+*{box-sizing:border-box}body{max-width:1060px;margin:auto;padding:4vw;background:#f4f6f4;color:#193540;font:16px/1.65 system-ui}
+small,a{color:#12695e}h1{line-height:1.3;font-size:clamp(26px,4vw,42px);margin:12px 0}
+canvas{display:block;width:100%;height:clamp(260px,39vw,420px);touch-action:none;cursor:grab;background:#102638;border-radius:18px}
+button{font:inherit;color:inherit;border:1px solid #ccd9db;background:white;padding:7px 12px;border-radius:9px;cursor:pointer;margin:4px 2px}
+button[aria-pressed=true]{background:#193540;color:white}section,details{padding:18px;background:white;border-radius:14px;margin:12px 0}summary{cursor:pointer}b{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px}
+</style>
+<small>生物学　 /　 三维观察室</small>
+<h1>穿过细胞膜，哪条路需要 ATP？</h1>
+<p>初始视角从左到右依次是离子通道、钠钾泵和水通道。先选一个部件，再切换视图看它如何穿过双层。</p>
+<canvas aria-label="两层青色亲水头朝向水，金色疏水尾相对。三种蛋白跨越整个双层。"></canvas>
+<div id="parts"></div>
+<section aria-live="polite" id="info"></section>
+拖动旋转　<button id="left">左转</button><button id="right">右转</button><button id="cut">剖面</button><button id="plus">放大</button><button id="minus">缩小</button><button id="reset">复位</button>
+<details><summary>预测一下，停止供应 ATP 后，三条路会同时关闭吗？</summary>
+不会。钠钾泵失去直接能源后无法持续泵送。若通道仍开放且相应梯度还在，离子与水仍可被动移动。随着梯度改变，净流量也会变化。</details>
+<small>位置、比例与孔形均为示意。泵用实心结构表示，实际通过构象变化交替开放。参考 <a href="https://openstax.org/books/anatomy-and-physiology/pages/3-1-the-cell-membrane">OpenStax · The Cell Membrane</a></small>
+<script>
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d')
+const colors=['#66dfd1','#ac99ff','#ff996f','#5bbcff']
+const names=['磷脂双层','离子通道','钠钾泵','水通道']
+const notes=['青色亲水头朝向两侧的水，金色疏水尾朝内相对。中间的疏水区使带电离子难以直接穿过。','紫色孔道贯穿双层。开放时，特定离子顺电化学梯度净移动。关上这条通道，相应离子便无法从这里通过。','橙色蛋白在胞内侧利用 ATP。典型循环每消耗 1 个 ATP，将 3 个 Na⁺ 泵出、2 个 K⁺ 泵入，帮助维持梯度。','蓝色孔道让水快速通过。水的净流向取决于两侧水势差。减少水通道通常会减慢水交换。']
+let yaw=0,tilt=.32,zoom=1,slice=true,active=-1
+names.forEach((n,i)=>{
+ const b=document.createElement('button')
+ b.innerHTML='<b style="background:'+colors[i]+'"></b>'+n
+ b.onclick=()=>{active=active===i?-1:i;draw()}
+ parts.append(b)
+})
+const dots=[]
+function add(x,y,z,r,id,color=colors[id]){dots.push({x,y,z,r,id,color})}
+for(let x=-10;x<=10;x++)for(let z=-4;z<=4;z++){
+ if([-6,0,6].some(cx=>Math.hypot(cx-x,z)<1.85))continue
+ for(let sign of [-1,1]){
+  add(x,sign*2.5,z,.46,0)
+  for(let k=1;k<=7;k++)for(let t of [-1,1])add(x+t*(.18+.06*Math.sin(k)),sign*(2.45-k*.32),z,.17,0,'#ebc16f')
+ }
+}
+for(let id=1;id<=3;id++)for(let j=-7;j<=7;j++){
+ const r=id===2?1.06+.2*Math.cos(j):.81+.24*Math.abs(j)/7
+ for(let i=0;i<12;i++){
+  const a=i*Math.PI/6
+  add((id-2)*6+r*Math.cos(a),j*.47,r*Math.sin(a),.46,id)
+ }
+ if(id===2)add(0,j*.47,0,.88,id)
+}
+function draw(){
+ const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(devicePixelRatio,2)
+ canvas.width=w*dpr;canvas.height=h*dpr;ctx.scale(dpr,dpr)
+ const s=Math.min(w/24,h/17)*zoom,c=Math.cos(yaw),u=Math.sin(yaw),v=Math.sin(tilt),q=Math.cos(tilt)
+ const scene=[]
+ for(const p of dots){
+  const z=p.z*c-p.x*u
+  if(slice&&z>0.1&&p.id===0)continue
+  const depth=z*q+p.y*v
+  scene.push([depth,w/2+s*(p.x*c+p.z*u),h/2+s*(z*v-p.y*q),p.r*s,p])
+ }
+ scene.sort((a,b)=>a[0]-b[0])
+ for(const [depth,x,y,r,p] of scene){
+  const g=ctx.createRadialGradient(x-r*.32,y-r*.38,0,x,y,r)
+  g.addColorStop(0,'white');g.addColorStop(.4,p.color);g.addColorStop(1,'#183044')
+  ctx.globalAlpha=active<0||active===p.id?1:.14
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()
+ }
+ ctx.globalAlpha=1;ctx.fillStyle='white';ctx.font='14px system-ui'
+ ctx.fillText('细胞外',16,26);ctx.fillText('细胞内',16,h-16)
+ Array.from(parts.children).forEach((b,i)=>b.setAttribute('aria-pressed',active===i))
+ info.textContent=notes[Math.max(0,active)]
+ cut.textContent=slice?'完整视图':'剖面'
+}
+let point
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);point=e}
+canvas.onpointermove=e=>{
+ if(!point)return
+ yaw+=(e.clientX-point.clientX)/120
+ tilt=Math.max(-1.25,Math.min(1.25,tilt-(e.clientY-point.clientY)/120))
+ point=e;draw()
+}
+canvas.onlostpointercapture=()=>point=null
+left.onclick=()=>{yaw-=.35;draw()}
+right.onclick=()=>{yaw+=.35;draw()}
+plus.onclick=()=>{zoom=Math.min(2,zoom+.2);draw()}
+minus.onclick=()=>{zoom=Math.max(.6,zoom-.2);draw()}
+cut.onclick=()=>{slice=!slice;yaw=0;tilt=slice?0:.32;draw()}
+reset.onclick=()=>{yaw=0;tilt=.32;zoom=1;slice=true;active=-1;draw()}
+window.onresize=draw;draw()
+</script></html>
